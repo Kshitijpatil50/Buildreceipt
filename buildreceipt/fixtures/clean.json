@@ -1,0 +1,97 @@
+{
+  "id": "fixture-clean",
+  "source": "external",
+  "agent": {
+    "name": "Codex",
+    "model": "gpt-5-codex",
+    "family": "openai"
+  },
+  "links": [],
+  "goal": "Create a zero-dependency CSV to JSON CLI converter with streaming support",
+  "kind": "code",
+  "tags": ["node", "cli", "csv"],
+  "project": "csv2json",
+  "site": null,
+  "status": "done",
+  "answer": "Built csv2json CLI with RFC-4180 quoted field parsing, stdin streaming, and passing unit tests.",
+  "startedAt": "2026-12-13T16:00:00.000Z",
+  "endedAt": "2026-12-13T16:07:15.000Z",
+  "stepCount": 8,
+  "live": false,
+  "markdown": "https://api.newtv.dev/v1/runs/fixture-clean/trajectory.md",
+  "steps": [
+    {
+      "t": 3000,
+      "type": "observation",
+      "text": "Listed files in workspace"
+    },
+    {
+      "t": 25000,
+      "type": "edit",
+      "text": "Created bin/csv2json.mjs",
+      "files": [
+        {
+          "path": "bin/csv2json.mjs",
+          "change": "created",
+          "diff": "+ #!/usr/bin/env node\n+ export function parseCsvLine(line) { ... }"
+        }
+      ]
+    },
+    {
+      "t": 68000,
+      "type": "edit",
+      "text": "Created test/csv.test.mjs",
+      "files": [
+        {
+          "path": "test/csv.test.mjs",
+          "change": "created",
+          "diff": "+ import assert from 'node:assert/strict'"
+        }
+      ]
+    },
+    {
+      "t": 120000,
+      "type": "test",
+      "text": "Run node test suite",
+      "input": { "command": "node --test" },
+      "output": "pass 5\nfail 0",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "t": 210000,
+      "type": "milestone",
+      "text": "Next: Add --pretty flag and verify stdin pipe behavior"
+    },
+    {
+      "t": 310000,
+      "type": "edit",
+      "text": "Edited bin/csv2json.mjs",
+      "files": [
+        {
+          "path": "bin/csv2json.mjs",
+          "change": "edited",
+          "diff": "+ const pretty = process.argv.includes('--pretty')"
+        }
+      ]
+    },
+    {
+      "t": 395000,
+      "type": "command",
+      "text": "Smoke test CLI with piped input",
+      "input": { "command": "printf 'a,b\\n1,2\\n' | node bin/csv2json.mjs --pretty" },
+      "output": "[\n  {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n]",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "t": 435000,
+      "type": "test",
+      "text": "Run final test suite",
+      "input": { "command": "node --test" },
+      "output": "pass 7\nfail 0",
+      "ok": true,
+      "exit_code": 0
+    }
+  ]
+}

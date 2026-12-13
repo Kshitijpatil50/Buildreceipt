@@ -1,0 +1,151 @@
+{
+  "id": "fixture-fail-fix",
+  "source": "external",
+  "agent": {
+    "name": "Claude Code",
+    "model": "claude-sonnet-4-5",
+    "family": "claude"
+  },
+  "links": [
+    { "label": "github", "url": "https://github.com/example/webhook-relay" }
+  ],
+  "goal": "Build a Stripe webhook verifier CLI and HTTP handler with Vitest tests",
+  "kind": "code",
+  "tags": ["typescript", "stripe", "vitest"],
+  "project": "webhook-relay",
+  "site": null,
+  "status": "done",
+  "answer": "Implemented HMAC-SHA256 Stripe webhook signature verification with replay protection and full Vitest coverage.",
+  "startedAt": "2026-12-13T14:00:00.000Z",
+  "endedAt": "2026-12-13T14:18:42.000Z",
+  "stepCount": 14,
+  "live": false,
+  "markdown": "https://api.newtv.dev/v1/runs/fixture-fail-fix/trajectory.md",
+  "steps": [
+    {
+      "t": 2100,
+      "type": "observation",
+      "text": "Read package.json"
+    },
+    {
+      "t": 8400,
+      "type": "decision",
+      "text": "Use Node crypto timingSafeEqual to verify Stripe t=timestamp,v1=signature headers without external SDKs"
+    },
+    {
+      "t": 19500,
+      "type": "edit",
+      "text": "Created src/verify.ts",
+      "files": [
+        {
+          "path": "src/verify.ts",
+          "change": "created",
+          "diff": "+ export function verifyStripeSignature(payload: string, header: string, secret: string) { ... }"
+        }
+      ]
+    },
+    {
+      "t": 31000,
+      "type": "edit",
+      "text": "Created test/verify.test.ts",
+      "files": [
+        {
+          "path": "test/verify.test.ts",
+          "change": "created",
+          "diff": "+ describe('verifyStripeSignature', () => { ... })"
+        }
+      ]
+    },
+    {
+      "t": 45200,
+      "type": "test",
+      "text": "Run Vitest suite",
+      "input": { "command": "npx vitest run" },
+      "output": "FAIL test/verify.test.ts > rejects expired timestamp\nAssertionError: expected true to be false",
+      "ok": false,
+      "exit_code": 1
+    },
+    {
+      "t": 72000,
+      "type": "milestone",
+      "text": "Next: Make sure tolerance defaults to 300 seconds and support multiple v1 signatures in the header"
+    },
+    {
+      "t": 98400,
+      "type": "edit",
+      "text": "Edited src/verify.ts",
+      "files": [
+        {
+          "path": "src/verify.ts",
+          "change": "edited",
+          "diff": "- const age = now - ts;\n+ const age = Math.abs(Math.floor(Date.now() / 1000) - ts);\n+ if (age > toleranceSeconds) return false;"
+        }
+      ]
+    },
+    {
+      "t": 115000,
+      "type": "test",
+      "text": "Re-run Vitest suite",
+      "input": { "command": "npx vitest run" },
+      "output": "✓ test/verify.test.ts (6 tests) 18ms\nTest Files  1 passed (1)",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "t": 162000,
+      "type": "milestone",
+      "text": "Next: Add an HTTP server wrapper and test raw body buffering"
+    },
+    {
+      "t": 240000,
+      "type": "edit",
+      "text": "Created src/server.ts",
+      "files": [
+        {
+          "path": "src/server.ts",
+          "change": "created",
+          "diff": "+ export function createWebhookServer(secret: string) { ... }"
+        }
+      ]
+    },
+    {
+      "t": 390000,
+      "type": "command",
+      "text": "Typecheck with tsc",
+      "input": { "command": "npx tsc --noEmit" },
+      "output": "src/server.ts(14,9): error TS2345: Argument of type 'Buffer' is not assignable to parameter of type 'string'.",
+      "ok": false,
+      "exit_code": 2
+    },
+    {
+      "t": 510000,
+      "type": "edit",
+      "text": "Edited src/server.ts",
+      "files": [
+        {
+          "path": "src/server.ts",
+          "change": "edited",
+          "diff": "- verifyStripeSignature(rawBody, sig, secret)\n+ verifyStripeSignature(rawBody.toString('utf8'), sig, secret)"
+        }
+      ]
+    },
+    {
+      "t": 680000,
+      "type": "command",
+      "text": "Typecheck with tsc",
+      "input": { "command": "npx tsc --noEmit" },
+      "output": "",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "t": 1122000,
+      "type": "test",
+      "text": "Run full test suite",
+      "input": { "command": "npm test" },
+      "output": "Test Files  2 passed (2)\n      Tests  11 passed (11)",
+      "ok": true,
+      "exit_code": 0
+    }
+  ]
+}
