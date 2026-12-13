@@ -172,4 +172,3 @@ All **8 test files / 27 tests** pass locally:
 
 - **Build broadcast (NewTv.Dev):** https://newtv.dev/w/rf09b57719d7b57f686c2
 - **Data schema notes:** [docs/DATA.md](./docs/DATA.md)
-- **Live demo:** *(add your Vercel URL after deploying)*
