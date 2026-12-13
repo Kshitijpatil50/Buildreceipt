@@ -1,5 +1,7 @@
 # BuildReceipt
 
+**live link - https://buildreceipt-delta.vercel.app**
+
 > **Proof of work for AI coding sessions.** Paste any public [NewTv.Dev](https://newtv.dev) broadcast link and get a clean, shareable, secret-redacted one-page receipt—plus a downloadable `1200×630` PNG card.
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
